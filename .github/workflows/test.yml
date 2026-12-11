@@ -20,6 +20,9 @@ jobs:
     name: low-scale ${{ matrix.os }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      OVN_FAKE_MULTINODE_REPO: https://github.com/almusil/ovn-fake-multinode.git
+      OVN_FAKE_MULTINODE_BRANCH: base
 
     steps:
     - name: checkout

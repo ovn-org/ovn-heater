@@ -341,7 +341,7 @@ function mine_data() {
     # Collecting stats for the tester and central components from the first
     # 3 availability zones to avoid bloating the report.
     resource_usage_logs=$(find ${out_dir}/logs -name process-stats.json \
-                            | grep -E 'ovn-tester|ovn-central-az[0-2]-')
+                            | grep -E 'ovn-tester|ovn-central-az[0-2]')
     python3 ${topdir}/utils/process-stats.py \
         -o resource-usage-report-central.html ${resource_usage_logs}
 

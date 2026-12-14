@@ -324,7 +324,7 @@ function mine_data() {
         | cut -d ' ' -f 1,2,8 > mined-data/ovn-binding.log
 
     logs=$(find ${out_dir}/logs -name ovn-controller.log)
-    grep ovn-installed ${logs} | cut -d ':' -f 2- | tr '|' ' ' \
+    grep ovn-installed -H ${logs} | cut -d ':' -f 2- | tr '|' ' ' \
         | cut -d ' ' -f 1,7 | tr 'T' ' ' | sort > mined-data/ovn-installed.log
 
     source ${rundir}/${ovn_heater_venv}/bin/activate
